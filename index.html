@@ -1,21 +1,701 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Naveen Balaji - Social & Digital Media Strategist</title>
-    <meta name="description" content="Experienced Social Media Manager skilled at boosting brand visibility, developing strategies, and creating engaging content for major sports franchises." />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naveen Balaji · Sports Social & Digital</title>
+<meta name="claude:search" content="A motion-heavy, motorsport-inspired personal portfolio for a sports social media and digital marketing professional. Visitors scroll through a start-lights intro, live stat counters, a horizontal career timeline, an education section, a filterable gallery of campaign work with playable videos, a featured football tournament reel wall, a podium of top campaigns and a contact section. Dark asphalt look with signal-red accents and wide racing type.">
+<meta name="description" content="Naveen Balaji: social and digital media for live sport. SunRisers Hyderabad, Punjab FC, The Bharat Army, Delhi Toofans, Dream Sports Championship, TAFE.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: fast, confident, race-weekend energy; short lines, no fluff.
+   IDEA: the site behaves like a race weekend broadcast: lights out, telemetry, stints, garage, podium, team radio.
+   PICTURE: Naveen's portrait in a skewed signal-red livery panel with speed streaks behind it.
+   COLOUR and TYPE: asphalt black, chalk white, one signal red; Archivo at extra-wide 125 for display, JetBrains Mono for telemetry readouts.
+   LAYOUT: full-bleed bands, one pinned horizontal "season" scroller, masonry garage, chequered footer. */
+:root{--bg:#0b0b0d;--bg2:#131317;--ink:#f3f1ea;--mute:#a19f98;--hot:#ff3a1d;--hot2:#ff6a3d;--line:rgba(243,241,234,.12);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 100;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wide{font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:900;letter-spacing:-.02em;text-transform:uppercase;line-height:.88}
+.band{padding:clamp(64px,9vw,140px) max(5vw,18px);position:relative}
+.wrap{max-width:1320px;margin:0 auto}
+h2{font-size:clamp(40px,7.5vw,120px);margin:0 0 .35em}
+h3{margin:0}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--mute);max-width:60ch}
+.kick{display:inline-flex;gap:.6em;align-items:center;font:700 13px/1 "JetBrains Mono",monospace;color:var(--hot);margin-bottom:18px}
+.kick::before{content:"";width:28px;height:2px;background:var(--hot)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+
+/* ---------- lights out loader ---------- */
+#lights{position:fixed;inset:0;z-index:100;background:#050506;display:grid;place-items:center;transition:opacity .5s .2s,visibility 0s .8s}
+#lights.done{opacity:0;visibility:hidden}
+#ignite{position:absolute;left:50%;bottom:calc(14vh + 44px);transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:var(--hot);color:#0b0b0d;border:0;border-radius:999px;padding:16px 26px;font:800 14px "JetBrains Mono",monospace;letter-spacing:.06em;cursor:pointer;box-shadow:0 0 0 0 rgba(255,58,29,.6);animation:ign 1.6s ease-out infinite;white-space:nowrap}
+#ignite small{font-weight:500;opacity:.75;letter-spacing:0}
+@keyframes ign{0%{box-shadow:0 0 0 0 rgba(255,58,29,.55)}100%{box-shadow:0 0 0 22px rgba(255,58,29,0)}}
+#lights.run #ignite{display:none}
+#snd{background:none;border:1px solid currentColor;border-radius:999px;color:inherit;font:700 11px "JetBrains Mono",monospace;padding:7px 11px;cursor:pointer;margin-left:10px;opacity:.8}
+#snd:hover{opacity:1}
+
+.gantry{display:flex;gap:clamp(8px,2vw,22px);padding:18px 22px;background:#111;border-radius:14px;box-shadow:0 0 0 2px #222 inset}
+.pod{display:grid;gap:10px;padding:10px;background:#000;border-radius:10px}
+.pod i{width:clamp(30px,6vw,64px);aspect-ratio:1;border-radius:50%;background:#2a0b07;transition:background .08s,box-shadow .08s}
+.pod.on i:nth-child(n+3){background:var(--hot);box-shadow:0 0 30px 6px rgba(255,58,29,.7)}
+.pod.grn i:nth-child(n+3){background:#1ee86f;box-shadow:0 0 34px 8px rgba(30,232,111,.75)}
+.lt{position:absolute;bottom:14vh;font:700 14px "JetBrains Mono",monospace;color:var(--mute);text-align:center;width:100%}
+#lights.go .lt{color:#1ee86f}
+#skip{position:absolute;top:18px;right:18px;background:none;border:1px solid var(--line);color:var(--mute);font:13px "JetBrains Mono",monospace;padding:10px 14px;border-radius:999px;cursor:pointer}
+
+/* ---------- cursor + progress ---------- */
+.cur,.cur2{position:fixed;left:0;top:0;pointer-events:none;z-index:90;border-radius:50%;transform:translate(-50%,-50%)}
+.cur{width:8px;height:8px;background:var(--hot)}
+.cur2{width:42px;height:42px;border:1.5px solid rgba(243,241,234,.5);transition:width .25s,height .25s,background .25s,border-color .25s}
+.cur2.big{width:90px;height:90px;background:rgba(255,58,29,.15);border-color:var(--hot)}
+@media (hover:none){.cur,.cur2{display:none}}
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--hot);z-index:60}
+
+/* ---------- nav ---------- */
+nav.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(4vw,16px);mix-blend-mode:difference}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-stretch:125%;font-variation-settings:"wdth" 125;font-size:20px}
+.logo b{display:grid;place-items:center;width:40px;height:40px;border:2px solid var(--ink);border-radius:50%;font-size:14px;transform:skewX(-10deg)}
+nav.top ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav.top ul a{display:block;padding:10px 12px;text-decoration:none;font:700 13px "JetBrains Mono",monospace}
+nav.top ul a:hover{color:var(--hot)}
+.lap{font:700 13px "JetBrains Mono",monospace}
+@media(max-width:860px){nav.top ul{display:none}}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:end;gap:2vw;padding:110px max(5vw,18px) 56px;position:relative;overflow:hidden}
+#streaks{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.hero h1{font-size:clamp(56px,9.6vw,210px);margin:0;position:relative;z-index:2}
+.hero h1 .row{display:block;overflow:hidden;padding-bottom:.04em}
+.hero h1 .row span{display:inline-block}
+.hero h1 .o{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.hero .meta{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:28px}
+.hero .meta p{margin:0;font-size:clamp(17px,1.6vw,22px);max-width:34ch}
+.live{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid var(--line);border-radius:999px;font:700 12px "JetBrains Mono",monospace;background:rgba(0,0,0,.4)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--hot);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.2}}
+.livery{position:relative;z-index:1;align-self:stretch;min-height:420px}
+.livery .panel{position:absolute;inset:6% 0 0 8%;background:linear-gradient(160deg,var(--hot),#c41d06 70%);transform:skewX(-8deg);border-radius:6px;overflow:hidden}
+.livery .panel::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(0,0,0,.12) 22px 24px)}
+.livery img{position:absolute;inset:6% 0 0 8%;width:92%;height:94%;object-fit:cover;object-position:50% 20%;clip-path:polygon(9% 0,100% 0,91% 100%,0 100%);filter:grayscale(.15) contrast(1.08);mix-blend-mode:normal}
+.livery .num{position:absolute;right:-1%;bottom:-2%;font-size:clamp(90px,14vw,230px);z-index:3;color:transparent;-webkit-text-stroke:2px var(--ink);opacity:.75}
+.livery .tag{position:absolute;left:0;bottom:8%;z-index:3;background:var(--ink);color:var(--bg);padding:10px 14px;font:700 12px "JetBrains Mono",monospace;transform:skewX(-8deg)}
+.scrollcue{position:absolute;left:50%;bottom:18px;z-index:3;font:700 11px "JetBrains Mono",monospace;color:var(--mute);transform:translateX(-50%)}
+@media(max-width:860px){.hero h1{font-size:clamp(52px,16vw,140px)}.hero{grid-template-columns:1fr;align-items:start}.livery{min-height:min(110vw,520px);order:-1}}
+
+/* ---------- marquee ---------- */
+.marq{background:var(--hot);color:#0b0b0d;transform:rotate(-2deg) scale(1.04);margin:20px 0;overflow:hidden;white-space:nowrap;border-block:3px solid #0b0b0d}
+.marq .track{display:inline-flex;gap:40px;padding:18px 0;animation:mq 38s linear infinite}
+.marq span{font-size:clamp(22px,3vw,40px)}
+.marq span::after{content:"/";margin-left:40px;opacity:.5}
+@keyframes mq{to{transform:translateX(-50%)}}
+.marq.alt{background:var(--ink);transform:rotate(1.5deg) scale(1.04);margin-top:-14px}
+.marq.alt .track{animation-direction:reverse;animation-duration:46s}
+
+/* ---------- telemetry ---------- */
+.tele{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.stat{padding:34px 24px 30px 0;border-bottom:1px solid var(--line);position:relative}
+.stat+.stat{padding-left:24px;border-left:1px solid var(--line)}
+.stat:nth-child(3n+1){padding-left:0;border-left:0}
+.stat .v{font-size:clamp(54px,7vw,110px);display:flex;align-items:baseline;gap:4px}
+.stat .v small{font-size:.45em;color:var(--hot)}
+.stat p{margin:10px 0 0;color:var(--mute);max-width:32ch}
+.stat .bar{height:4px;background:var(--line);margin-top:18px;overflow:hidden}
+.stat .bar i{display:block;height:100%;width:var(--w);background:var(--hot);transform-origin:0;transform:scaleX(0);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.stat.in .bar i{transform:scaleX(1)}
+@media(max-width:860px){.tele{grid-template-columns:1fr 1fr}.stat,.stat+.stat{padding:26px 14px 22px 0;border-left:0}.stat:nth-child(even){padding-left:14px;border-left:1px solid var(--line)}}
+@media(max-width:520px){.tele{grid-template-columns:1fr}.stat:nth-child(even){padding-left:0;border-left:0}}
+
+/* ---------- season (horizontal) ---------- */
+#season{padding:0;overflow:hidden;background:var(--bg2)}
+.s-head{padding:clamp(64px,9vw,120px) max(5vw,18px) 0}
+.s-pin{height:100svh;display:flex;align-items:center}
+.s-track{display:flex;gap:28px;padding:0 max(5vw,18px);will-change:transform}
+.stint{flex:0 0 min(78vw,460px);min-height:min(66svh,560px);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:30px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.stint::before{content:"";position:absolute;left:0;top:0;right:0;height:10px;background:repeating-linear-gradient(90deg,var(--hot) 0 22px,var(--ink) 22px 44px);opacity:.9}
+.stint .lapn{font:700 12px "JetBrains Mono",monospace;color:var(--hot);margin-top:8px}
+.stint h3{font-size:clamp(30px,3vw,44px);margin:14px 0 4px}
+.stint .role{font-weight:700;margin:0}
+.stint .when{font:13px "JetBrains Mono",monospace;color:var(--mute);margin:6px 0 18px}
+.stint ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:#d4d2cb;font-size:15px}
+.stint li{padding-left:18px;position:relative}
+.stint li::before{content:"";position:absolute;left:0;top:.65em;width:8px;height:2px;background:var(--hot)}
+.stint.now{background:var(--hot);color:#0b0b0d;border-color:var(--hot)}
+.stint.now::before{background:repeating-linear-gradient(90deg,#0b0b0d 0 22px,var(--ink) 22px 44px)}
+.stint.now .lapn,.stint.now .when{color:#0b0b0d}
+.stint.now ul{color:#1a0a06}.stint.now li::before{background:#0b0b0d}
+.s-line{position:absolute;left:max(5vw,18px);right:max(5vw,18px);bottom:7svh;height:2px;background:var(--line)}
+.s-line i{position:absolute;left:0;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--hot);box-shadow:0 0 18px var(--hot)}
+@media(max-width:860px),(prefers-reduced-motion:reduce){.s-pin{height:auto;padding:40px 0 70px}.s-track{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px}.stint{scroll-snap-align:start}.s-line{display:none}}
+
+/* ---------- garage ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 34px}
+.chips button{font:700 13px "JetBrains Mono",monospace;color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:12px 16px;min-height:44px;cursor:pointer;transition:.2s}
+.chips button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#0b0b0d}
+.grid{columns:4 260px;column-gap:14px}
+.card{break-inside:avoid;margin:0 0 14px;position:relative;overflow:hidden;border-radius:4px;background:var(--bg2);cursor:pointer;display:block;width:100%;border:0;padding:0;color:inherit;text-align:left}
+.card img{width:100%;height:auto;transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .5s;filter:saturate(.9)}
+.card:hover img{transform:scale(1.06);filter:saturate(1.15)}
+.card .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85));transform:translateY(30%);opacity:0;transition:.35s}
+.card:hover .cap,.card:focus-visible .cap{transform:none;opacity:1}
+.cap b{display:block;font-size:16px}.cap span{font:12px "JetBrains Mono",monospace;color:var(--hot2)}
+.card.hide{display:none}
+.card .ph{aspect-ratio:4/5;display:grid;place-items:center;color:var(--mute);font:12px "JetBrains Mono",monospace;padding:20px;text-align:center}
+@media(hover:none){.card .cap{opacity:1;transform:none}}
+#lb{position:fixed;inset:0;z-index:80;background:rgba(5,5,6,.94);display:none;place-items:center;padding:60px 16px 30px}
+#lb.open{display:grid}
+#lb img{max-height:78svh;max-width:min(1100px,100%);width:auto;border-radius:4px}
+#lb p{text-align:center;margin:14px 0 0;font:13px "JetBrains Mono",monospace;color:var(--mute)}
+#lb button{position:absolute;background:none;border:1px solid var(--line);color:var(--ink);width:48px;height:48px;border-radius:50%;cursor:pointer;font-size:20px}
+#lb .x{top:14px;right:14px}#lb .pv{left:14px;top:50%}#lb .nx{right:14px;top:50%}
+
+/* ---------- podium ---------- */
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:14px;margin-top:20px}
+.step{background:var(--bg2);border:1px solid var(--line);border-radius:4px 4px 0 0;padding:26px 22px;position:relative}
+.step .p{font-size:clamp(60px,8vw,130px);color:transparent;-webkit-text-stroke:2px var(--ink);line-height:.8}
+.step h3{font-size:22px;margin:16px 0 6px}
+.step p{margin:0;color:var(--mute);font-size:15px}
+.step .big{font:700 clamp(28px,3vw,40px) "JetBrains Mono",monospace;color:var(--hot);margin-top:18px}
+.step.p1{min-height:440px;background:var(--hot);color:#0b0b0d;border-color:var(--hot)}
+.step.p1 .p{-webkit-text-stroke-color:#0b0b0d}.step.p1 p{color:#2a0d06}.step.p1 .big{color:#0b0b0d}
+.step.p2{min-height:360px}.step.p3{min-height:310px}
+.order1{order:2}.order2{order:1}.order3{order:3}
+.classified{margin-top:40px;border-top:1px solid var(--line)}
+.classified div{display:grid;grid-template-columns:70px minmax(0,1.2fr) minmax(0,2fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.classified b{font-size:18px}.classified span{color:var(--mute)}
+.classified .pos{font:700 14px "JetBrains Mono",monospace;color:var(--hot)}
+@media(max-width:760px){.podium{grid-template-columns:1fr}.order1{order:1}.order2{order:2}.order3{order:3}.step.p1,.step.p2,.step.p3{min-height:0}.classified div{grid-template-columns:44px minmax(0,1fr);gap:4px 12px}.classified span:not(.pos){grid-column:2}}
+
+/* ---------- pit wall ---------- */
+.sectors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.sector{border:1px solid var(--line);border-radius:4px;padding:28px;background:linear-gradient(180deg,var(--bg2),var(--bg));position:relative;overflow:hidden}
+.sector .sn{font:700 12px "JetBrains Mono",monospace;color:var(--hot)}
+.sector h3{font-size:clamp(22px,2.2vw,30px);margin:10px 0 8px}
+.sector p{margin:0;color:var(--mute)}
+.sector::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;border:16px solid rgba(255,58,29,.12)}
+.kit{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.kit span{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
+.langs{display:flex;flex-wrap:wrap;gap:30px;margin-top:30px;font:700 15px "JetBrains Mono",monospace}
+.langs em{font-style:normal;color:var(--hot)}
+@media(max-width:700px){.sectors{grid-template-columns:1fr}}
+
+
+/* ---------- school ---------- */
+.school{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;gap:14px;margin-top:30px}
+.school article{border:1px solid var(--line);border-radius:4px;padding:28px;background:var(--bg2);position:relative;overflow:hidden}
+.school .sn{font:700 12px "JetBrains Mono",monospace;color:var(--hot);margin-bottom:12px}
+.school .deg{grid-row:span 2;background:linear-gradient(160deg,#1b1b20,var(--bg));}
+.school .deg h3{font-size:clamp(80px,11vw,170px);color:transparent;-webkit-text-stroke:2px var(--ink)}
+.school .deg::after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;background:repeating-linear-gradient(90deg,var(--hot) 0 14px,transparent 14px 28px);opacity:.12;transform:rotate(20deg)}
+.school .big2{font-size:22px;font-weight:800;margin:10px 0 6px}
+.school p{color:var(--mute);margin:0 0 10px}
+.school ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.school li{padding-left:18px;position:relative}
+.school li::before{content:"";position:absolute;left:0;top:.65em;width:8px;height:2px;background:var(--hot)}
+.cert{display:grid;gap:2px;padding:12px 0;border-top:1px solid var(--line)}
+.cert b{font-size:18px}.cert span{color:var(--mute);font-size:15px}
+.school .v{font-size:clamp(54px,6vw,90px);display:flex;align-items:baseline}
+.school .v small{color:var(--hot);font-size:.5em}
+.gh{display:inline-block;margin-top:6px;font:700 14px "JetBrains Mono",monospace;color:var(--hot2);text-decoration:none}
+@media(max-width:960px){.school{grid-template-columns:1fr 1fr}.school .deg{grid-column:1/-1;grid-row:auto}}
+@media(max-width:600px){.school{grid-template-columns:1fr}}
+/* ---------- reels ---------- */
+.dscmeta{display:flex;flex-wrap:wrap;gap:12px 34px;margin:22px 0 8px;font:700 15px "JetBrains Mono",monospace}.dscmeta em{font-style:normal;color:var(--hot)}
+.reels{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:30px}
+.rcard{position:relative;border-radius:6px;overflow:hidden;background:#000;border:1px solid var(--line);aspect-ratio:9/16;display:flex;flex-direction:column}
+.rcard iframe,.rcard video{flex:1;width:100%;height:100%;border:0;background:#000}
+.rcard .rt{position:absolute;left:0;right:0;top:0;padding:12px 14px;background:linear-gradient(rgba(0,0,0,.8),transparent);font:700 12px "JetBrains Mono",monospace;pointer-events:none;z-index:2}
+.rcard.empty{display:grid;place-items:center;text-align:center;padding:24px;background:repeating-linear-gradient(135deg,#111 0 18px,#151519 18px 36px)}
+.rcard.empty .play{width:72px;height:72px;border-radius:50%;border:2px solid var(--hot);display:grid;place-items:center;margin:0 auto 14px;color:var(--hot);font-size:26px}
+.rcard.empty p{margin:0;color:var(--mute);font-size:14px}
+.card .pl{position:absolute;top:10px;right:10px;width:42px;height:42px;border-radius:50%;background:var(--hot);color:#0b0b0d;display:grid;place-items:center;font-size:16px;z-index:2}
+#lb .frame{width:min(420px,92vw);aspect-ratio:9/16;max-height:80svh;border:0;border-radius:6px;background:#000}
+#lb .vid{max-height:80svh;max-width:min(1100px,100%)}
+#lb a.ig{display:block;text-align:center;margin-top:8px;color:var(--hot2);font:700 13px "JetBrains Mono",monospace}
+
+/* ---------- feature films ---------- */
+.feat{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;margin-top:40px;padding:30px;border:1px solid var(--line);border-radius:6px;background:var(--bg2);position:relative;overflow:hidden}
+.feat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--hot)}
+.feat .sn{font:700 12px "JetBrains Mono",monospace;color:var(--hot);margin-bottom:12px}
+.feat h3{font-size:clamp(40px,5vw,78px)}
+.feat p{color:var(--mute);margin:16px 0 0;max-width:52ch}
+.ctas2{margin-top:22px}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+.vid{position:relative;border:0;padding:0;border-radius:4px;overflow:hidden;cursor:pointer;background:#000;color:var(--ink);text-align:left;aspect-ratio:16/9}
+.vid img{width:100%;height:100%;object-fit:cover;transition:transform .6s,filter .4s;filter:brightness(.8)}
+.vid:hover img{transform:scale(1.05);filter:brightness(1)}
+.vid .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:var(--hot);color:#0b0b0d;display:grid;place-items:center;font-size:18px}
+.vid b{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;font-size:13px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.vid.big{grid-column:1/-1}
+.vers{margin-top:60px}
+.vers h3{font-size:clamp(20px,2vw,26px);margin:0 0 20px;max-width:40ch}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.strip .card{margin:0;aspect-ratio:4/5}
+.strip .card img{height:100%;object-fit:cover}
+@media(max-width:900px){.feat{grid-template-columns:1fr;padding:22px}.strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.vids{grid-template-columns:1fr}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ---------- dsc wall ---------- */
+.dsc{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,4fr);gap:12px;margin-top:30px;align-items:start}.dsc .rest{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-content:start;align-self:start}
+.rc{position:relative;border:0;padding:0;margin:0;border-radius:8px;overflow:hidden;cursor:pointer;background:#000;color:var(--ink);text-align:left;aspect-ratio:9/16;display:block;text-decoration:none}
+.rc.lr{aspect-ratio:9/16}
+.rc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .4s;filter:saturate(1.05) brightness(.92)}
+.rc .hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}.rc:hover .hv{opacity:1}.rc:hover .pl{opacity:0}
+.rc:hover img{transform:scale(1.06);filter:saturate(1.2) brightness(1)}
+.rc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0,transparent 25%,transparent 50%,rgba(0,0,0,.9));pointer-events:none}
+.rc .tg{position:absolute;left:12px;top:12px;z-index:2;background:var(--hot);color:#0b0b0d;font:700 11px "JetBrains Mono",monospace;padding:6px 9px;border-radius:3px}
+.rc .pl{position:absolute;left:50%;top:50%;z-index:2;transform:translate(-50%,-50%) scale(.9);width:58px;height:58px;border-radius:50%;background:rgba(255,58,29,.92);color:#0b0b0d;display:grid;place-items:center;font-size:18px;transition:transform .3s;box-shadow:0 0 0 8px rgba(255,58,29,.18)}
+.rc:hover .pl{transform:translate(-50%,-50%) scale(1.08)}
+.rc.lr .pl{width:84px;height:84px;font-size:26px}
+.more{position:relative;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:9/16;border-radius:8px;padding:16px;overflow:hidden;color:var(--ink);text-decoration:none;background:#111;border:1px solid var(--line);isolation:isolate}
+.more .stack{position:absolute;inset:0;z-index:-1}
+.more .stack img{position:absolute;width:62%;aspect-ratio:9/16;object-fit:cover;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.6);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.more .stack img:nth-child(1){left:-6%;top:10%;transform:rotate(-12deg)}
+.more .stack img:nth-child(2){left:20%;top:4%;transform:rotate(3deg)}
+.more .stack img:nth-child(3){left:44%;top:14%;transform:rotate(14deg)}
+.more:hover .stack img:nth-child(1){transform:rotate(-18deg) translateX(-8px)}
+.more:hover .stack img:nth-child(3){transform:rotate(20deg) translateX(8px)}
+.more::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,11,13,.1) 20%,rgba(11,11,13,.95) 62%)}
+.more .ig{align-self:flex-start;font:700 11px "JetBrains Mono",monospace;background:var(--hot);color:#0b0b0d;padding:6px 9px;border-radius:3px}
+.more .big3{font-weight:900;font-stretch:125%;font-variation-settings:"wdth" 125;font-size:clamp(20px,1.8vw,26px);line-height:1;text-transform:uppercase}
+.more .big3 i{display:block;font-style:normal;color:var(--hot);font-size:1.9em;line-height:.9}
+.more .go{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font:700 12px "JetBrains Mono",monospace;color:var(--mute)}
+.more .go b{width:40px;height:40px;border-radius:50%;background:var(--hot);color:#0b0b0d;display:grid;place-items:center;font-size:18px;transition:transform .3s}
+.more:hover .go b{transform:rotate(-45deg)}
+.rc b{position:absolute;left:14px;right:14px;bottom:14px;z-index:2;font-size:15px;line-height:1.25}
+.rc.lr b{font-size:clamp(22px,2.4vw,34px);font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:900;text-transform:uppercase;line-height:1}
+.rc.lr small{display:block;font:700 12px "JetBrains Mono",monospace;color:var(--hot2);margin-top:8px;text-transform:none;letter-spacing:0;font-stretch:100%;font-variation-settings:"wdth" 100}
+@media(max-width:1000px){.dsc{grid-template-columns:1fr}.dsc .rest{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.dsc .rest{grid-template-columns:repeat(2,minmax(0,1fr))}.rc.lr{aspect-ratio:4/5;height:auto;min-height:0}}
+@media(max-width:420px){.dsc{gap:8px}.rc b{font-size:13px}}
+/* ---------- team sheet ---------- */
+.ts{list-style:none;margin:34px 0 0;padding:0;border-top:1px solid var(--line);counter-reset:t}
+.ts li{border-bottom:1px solid var(--line)}
+.ts a{display:grid;grid-template-columns:56px minmax(0,1.3fr) minmax(0,1.6fr) 110px 30px;align-items:center;gap:20px;padding:22px 8px;text-decoration:none;position:relative;transition:background .3s,padding .3s}
+.ts a::before{counter-increment:t;content:counter(t,decimal-leading-zero);font:700 14px "JetBrains Mono",monospace;color:var(--hot)}
+.ts a:hover{background:linear-gradient(90deg,rgba(255,58,29,.12),transparent 70%);padding-left:18px}
+.ts .nm{font-size:clamp(22px,2.6vw,38px);font-weight:900;font-stretch:125%;font-variation-settings:"wdth" 125;text-transform:uppercase;line-height:.95}
+.ts .nm small{display:block;font:700 12px "JetBrains Mono",monospace;color:var(--mute);margin-top:8px;text-transform:none;letter-spacing:0;font-stretch:100%;font-variation-settings:"wdth" 100}
+.ts .ds{color:#cfcdc6;font-size:15px}
+.ts .ds em{font-style:normal;color:var(--hot2);font-weight:700}
+.ts .th{width:110px;aspect-ratio:1;border-radius:16px;border:1px solid var(--line);justify-self:end;overflow:hidden;background:#1b1b20;transform:rotate(-3deg) scale(.94);opacity:.92;transition:.4s cubic-bezier(.2,.8,.2,1)}
+.ts .th img{width:100%;height:100%;object-fit:cover}
+.ts .th.ty{display:grid;place-items:center;font-weight:900;font-size:34px;color:var(--hot);font-stretch:125%;font-variation-settings:"wdth" 125;background:repeating-linear-gradient(135deg,#17171b 0 10px,#1d1d22 10px 20px)}
+.ts a:hover .th{transform:rotate(0) scale(1.08);opacity:1}
+.ts .ar{font-size:22px;color:var(--hot);transition:transform .3s}
+.ts a:hover .ar{transform:translateX(6px)}
+@media(max-width:820px){.ts a{grid-template-columns:40px minmax(0,1fr) 84px;gap:14px}.ts .ds{grid-column:2/-1;grid-row:2}.ts .th{width:84px;border-radius:12px}.ts .ar{display:none}}
+/* ---------- tweets ---------- */
+.tweets{columns:3 320px;column-gap:16px;margin-top:30px}
+.tw{break-inside:avoid;margin:0 0 16px;border:1px solid var(--line);border-radius:6px;padding:18px;background:var(--bg2)}
+.tw .twitter-tweet{margin:0!important}
+.tw blockquote{margin:0}
+.tw blockquote p{font-size:20px;font-weight:700;margin:0 0 10px;color:var(--ink)}
+.tw blockquote a{font:700 12px "JetBrains Mono",monospace;color:var(--hot2);text-decoration:none}
+.tw .meta{font:12px "JetBrains Mono",monospace;color:var(--mute);margin-top:8px}
+/* ---------- radio / contact ---------- */
+#radio{background:var(--hot);color:#0b0b0d;overflow:hidden}
+#radio h2{font-size:clamp(64px,15vw,260px);margin:0}
+#radio .lead{color:#2a0d06}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:14px 22px;border-radius:999px;border:2px solid #0b0b0d;font:700 15px Archivo,sans-serif;text-decoration:none;cursor:pointer;background:#0b0b0d;color:var(--ink);transition:transform .2s}
+.btn.ghost{background:transparent;color:#0b0b0d}
+.btn:hover{transform:translateY(-3px)}
+.mail{font:700 clamp(16px,2vw,22px) "JetBrains Mono",monospace;margin-top:22px;overflow-wrap:anywhere}
+.flag{height:36px;background:conic-gradient(#0b0b0d 25%,var(--ink) 0 50%,#0b0b0d 0 75%,var(--ink) 0) 0 0/36px 36px}
+footer{padding:26px max(5vw,18px);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font:12px "JetBrains Mono",monospace;color:var(--mute)}
+.btn.hero-btn{background:var(--ink);color:#0b0b0d;border-color:var(--ink)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.marq .track,.live i{animation:none}#lights{display:none}}
+html.nogsap .s-pin{height:auto;padding:40px 0 70px}html.nogsap .s-track{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px}html.nogsap .stint{scroll-snap-align:start}
+html{overflow-x:clip}header.hero,section,.band{overflow-x:clip}.more,.livery{contain:paint}
+.more .big3 i{font-size:1.45em}.school .deg h3{font-size:clamp(64px,10vw,170px)}.step .big{font-size:clamp(22px,2.6vw,40px);overflow-wrap:anywhere}
+@media(max-width:560px){h2{font-size:clamp(30px,9.6vw,40px)}#dsc h2{font-size:8.6vw}.ts a{grid-template-columns:30px minmax(0,1fr) 72px;gap:12px}.ts .th{width:72px}.ts .nm{font-size:18px}.more .go{font-size:10px;overflow-wrap:anywhere;gap:6px}.more .go b{flex:none;width:32px;height:32px}}
+</style>
+</head>
+<body>
+<div id="lights" aria-hidden="true">
+  <div class="gantry">
+    <div class="pod"><i></i><i></i><i></i><i></i></div><div class="pod"><i></i><i></i><i></i><i></i></div><div class="pod"><i></i><i></i><i></i><i></i></div><div class="pod"><i></i><i></i><i></i><i></i></div><div class="pod"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="lt">FORMATION LAP COMPLETE</div>
+  <button id="skip" type="button">skip intro</button>
+  <button id="ignite" type="button">▶ TAP TO START ENGINES <small>sound on</small></button>
+</div>
+<div id="prog"></div>
+<div class="cur"></div><div class="cur2"></div>
+
+<nav class="top" aria-label="Main">
+  <a class="logo" href="#top"><b>NB</b><span>NAVEEN</span></a>
+  <ul>
+    <li><a href="#telemetry">Telemetry</a></li>
+    <li><a href="#season">Season</a></li>
+    <li><a href="#school">School</a></li>
+    <li><a href="#garage">Films</a></li>
+    <li><a href="#teams">Teams</a></li>
+    <li><a href="#dsc">DSC 2026</a></li>
+    <li><a href="#telugu">Telugu desk</a></li>
+    <li><a href="#podium">Podium</a></li>
+    <li><a href="#pitwall">Pit wall</a></li>
+    <li><a href="#radio">Radio</a></li>
+  </ul>
+  <span style="display:flex;align-items:center"><span class="lap" id="lap">LAP 01/11</span><button id="snd" type="button" aria-pressed="false">SOUND OFF</button></span>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="streaks"></canvas>
+  <div>
+    <h1 class="wide"><span class="row"><span>Naveen</span></span><span class="row"><span class="o">Balaji</span></span></h1>
+    <div class="meta">
+      <p>Social and digital storyteller for live sport. Five seasons on the pit wall of cricket, football, hockey and pickleball, now ready for whatever team, league or brand needs a live storyteller next.</p>
+      <span class="live"><i></i>CURRENT STINT · TAFE</span>
+    </div>
+  </div>
+  <div class="livery">
+    <div class="panel"></div>
+    <img id="heroimg" alt="Portrait of Naveen Balaji" src="assets/naveen.jpg">
+    <div class="num wide">NB</div>
+    <div class="tag">CHENNAI, IN · SPORTS DIGITAL</div>
+  </div>
+  <div class="scrollcue">SCROLL TO GO GREEN ↓</div>
+</header>
+
+<div class="marq" aria-hidden="true"><div class="track wide" id="mq1"></div></div>
+<div class="marq alt" aria-hidden="true"><div class="track wide" id="mq2"></div></div>
+
+<section class="band" id="telemetry">
+  <div class="wrap">
+    <div class="kick">TELEMETRY</div>
+    <h2 class="wide rv">The numbers<br>off the timing screen</h2>
+    <div class="tele" id="tele"></div>
+  </div>
+</section>
+
+<section id="season">
+  <div class="s-head wrap">
+    <div class="kick">THE SEASON SO FAR</div>
+    <h2 class="wide rv">Five stints.<br>Zero DNFs.</h2>
+  </div>
+  <div class="s-pin">
+    <div class="s-track" id="stints"></div>
+    <div class="s-line"><i id="car"></i></div>
+  </div>
+</section>
+
+<section class="band" id="school">
+  <div class="wrap">
+    <div class="kick">PADDOCK SCHOOL</div>
+    <h2 class="wide rv">Engineered<br>before I posted</h2>
+    <p class="lead rv">A computer applications degree, hands-on code and formal marketing training. It is why I can brief a designer, read a GA4 dashboard and talk to a dev team in the same afternoon.</p>
+    <div class="school">
+      <article class="deg rv">
+        <div class="sn">DEGREE · 2018 – 2021</div>
+        <h3 class="wide">BCA</h3>
+        <p class="big2">Bachelor of Computer Applications</p>
+        <p>Madras Christian College, University of Madras. One of India's oldest colleges, on a 365-acre forest campus in Chennai.</p>
+        <ul><li>Programming, databases and web technologies</li><li>Software engineering and systems analysis</li><li>The technical base that took me into Wipro, then into digital</li></ul>
+      </article>
+      <article class="mod rv">
+        <div class="sn">CERTIFICATIONS</div>
+        <div class="cert"><b>Google Digital Garage</b><span>Fundamentals of Digital Marketing</span></div>
+        <div class="cert"><b>Rajasthan Royals</b><span>Digital marketing in sport, from an IPL franchise</span></div>
+      </article>
+      <article class="mod rv">
+        <div class="sn">SELF-TAUGHT BUILD LOG · 2022</div>
+        <div class="v wide"><span class="n" data-v="50">0</span><small>+</small></div>
+        <p>JavaScript and React projects shipped on GitHub: a cricket quiz, weather forecast, expense tracker, payment and OTP flows, a Pomodoro timer and more.</p>
+        <a class="gh" href="https://github.com/naveenmonk" target="_blank" rel="noopener">See the code on GitHub →</a>
+      </article>
+      <article class="mod rv">
+        <div class="sn">ON THE JOB · WIPRO</div>
+        <p>Sixteen months as a technical support engineer: troubleshooting, escalations and client calls. It taught me process, calm under pressure and clear updates, the same things live match days run on.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="garage">
+  <div class="wrap">
+    <div class="kick">FEATURE FILMS</div>
+    <h2 class="wide rv">Stories with<br>a long tail</h2>
+    <p class="lead rv">Long-form, episodic storytelling I have worked on. Hit play.</p>
+
+    <article class="feat rv" id="f-dst">
+      <div class="fx">
+        <div class="sn">HYDERABAD TOOFANS · HOCKEY INDIA LEAGUE · 3-PART DOCU-SERIES</div>
+        <h3 class="wide">Dil Se<br>Toofan</h3>
+        <p>The Hockey Story: an immersive three-episode docu-series following the Toofans through their debut season. I supported the Season 1 promotions and the series launch, and it went on to 1M cumulative views.</p>
+        <div class="ctas2"><a class="btn hero-btn" href="https://www.youtube.com/watch?v=SEkoT-fUQ8o" target="_blank" rel="noopener">▶ Start with episode 1</a></div>
+      </div>
+      <div class="vids" id="v-dst"></div>
+    </article>
+
+    <article class="feat rv" id="f-mitti">
+      <div class="fx">
+        <div class="sn">TAFE · 2026 · 28 EPISODES</div>
+        <h3 class="wide">Massey Mitti<br>Ke Matwale</h3>
+        <p>A TAFE Original micro-drama series: a father's unfinished dream, a son's return and a whole village's hopes, told in 28 short episodes made for mobile. I contributed to concept development and execution, from the shoots to the social rollout.</p>
+        <div class="ctas2"><a class="btn hero-btn" href="https://www.youtube.com/playlist?list=PLKPcqraTwmpQ" target="_blank" rel="noopener">▶ Watch the playlist</a></div>
+      </div>
+      <div class="vids" id="v-mitti"></div>
+    </article>
+
+    <div class="grid" id="grid" hidden></div>
+  </div>
+</section>
+
+<section class="band" id="teams">
+  <div class="wrap">
+    <div class="kick">THE TEAM SHEET</div>
+    <h2 class="wide rv">Like water.<br>Any shape.</h2>
+    <p class="lead rv">Pour me into a cricket fan army, a hockey docu-series, a volleyball auction, a pickleball tour or an IPL mic, and I take the shape of the game. Live tweets, long-form, on-ground, on-camera: the format changes and the flow doesn't. Hover a row for a look at the work.</p>
+    <ol class="ts" id="ts"></ol>
+  </div>
+</section>
+
+<section class="band" id="dsc" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="kick">FEATURED EVENT · FOOTBALL</div>
+    <h2 class="wide rv">Dream Sports<br>Championship 2026</h2>
+    <p class="lead rv">On-ground content for Dream Sports Foundation at the Dream Sports Championship Football 2026, the AIFF Junior League National Finals in Goa. I shot and made every reel on the tournament: the finals promo, semi-final recaps, player challenges, interviews and the fun stuff in between. Tap any reel to watch it.</p>
+    <div class="dscmeta"><span><em>8</em> reels on this page</span><span><em>Goa</em> national finals</span><span><em>3</em> titles in a row for Punjab FC</span></div>
+    <a class="gh" href="https://www.instagram.com/dreamsportsfoundation/" target="_blank" rel="noopener">See them all on @dreamsportsfoundation →</a>
+    <div class="dsc" id="reels"></div>
+  </div>
+</section>
+
+<section class="band" id="telugu">
+  <div class="wrap">
+    <div class="kick">TELUGU DESK · SUNRISERS HYDERABAD · IPL 2026</div>
+    <h2 class="wide rv">Mawa, we're<br>live</h2>
+    <p class="lead rv">Telugu-first, meme-fluent live tweeting for SunRisers Hyderabad through the IPL 2026 season: Tollywood references, match-moment GIFs, and the language the Orange Army actually speaks. The Race Gurram one is my favourite.</p>
+    <div class="tweets" id="tweets"></div>
+  </div>
+</section>
+
+<section class="band" id="podium">
+  <div class="wrap">
+    <div class="kick">RACE RESULTS</div>
+    <h2 class="wide rv">The podium</h2>
+    <div class="podium">
+      <div class="step p2 order2 rv"><div class="p wide">P2</div><h3>Punjab FC · ISL 2024–25</h3><p>Full social ownership across the season: sponsor deliverables, matchday content, fan campaigns like the Big Sher Challenge.</p><div class="big">+37% followers</div></div>
+      <div class="step p1 order1 rv"><div class="p wide">P1</div><h3>The Bharat Army · Cricket World Cup 2023</h3><p>Real-time coverage for Team India's biggest supporter group. One India vs England meme alone did 3M impressions, and the page grew from 1.1M to 1.2M followers in the tournament.</p><div class="big">3M impressions</div></div>
+      <div class="step p3 order3 rv"><div class="p wide">P3</div><h3>IPL 2024 Awards</h3><p>A fan-voted awards campaign for The Bharat Army that pulled in a six-figure turnout.</p><div class="big">100K participants</div></div>
+    </div>
+    <div class="classified" id="classified"></div>
+  </div>
+</section>
+
+<section class="band" id="pitwall" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="kick">WHY I BELONG ON YOUR PIT WALL</div>
+    <h2 class="wide rv">Built for<br>race weekends</h2>
+    <div class="sectors" id="sectors"></div>
+    <div class="kit" id="kit"></div>
+    <div class="langs"><span><em>TA</em> Tamil · native</span><span><em>EN</em> English · fluent</span><span><em>HI</em> Hindi · spoken</span><span><em>TE</em> Telugu · live-tweeted SRH</span></div>
+  </div>
+</section>
+
+<section class="band" id="radio">
+  <div class="wrap">
+    <div class="kick" style="color:#0b0b0d">TEAM RADIO</div>
+    <h2 class="wide">Box, box.</h2>
+    <p class="lead">Club, league, agency or brand: if you need someone who can run your socials live from the ground, speak to India's fans in their own language and still ship the meme before the moment passes, let's talk.</p>
+    <div class="mail">naveenbalaji786@gmail.com</div>
+    <div class="ctas">
+      <a class="btn" href="mailto:naveenbalaji786@gmail.com">Email me</a>
+      <button class="btn ghost" type="button" id="copy">Copy email</button>
+      <a class="btn ghost" href="assets/Naveen_Balaji_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+      <a class="btn ghost" href="https://in.linkedin.com/in/naveenbalaji8" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://www.instagram.com/naveen_monk/" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn ghost" href="https://x.com/monknaveen" target="_blank" rel="noopener">X</a>
+    </div>
+  </div>
+</section>
+<div class="flag"></div>
+<footer><span>© 2026 Naveen Balaji · Chennai, India</span><span>Independent portfolio. F1-inspired design, not affiliated with Formula 1.</span></footer>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Work viewer"><button class="x" type="button" aria-label="Close">✕</button><button class="pv" type="button" aria-label="Previous">←</button><figure style="margin:0" id="lbf"><img alt=""><p></p></figure><button class="nx" type="button" aria-label="Next">→</button></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+const P=s=>'assets/work/'+s;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const brands=['SunRisers Hyderabad','Punjab FC','The Bharat Army','Delhi Toofans','Hyderabad Toofans','Roundglass Sports','PWR DUPR India Masters','Madurai Panthers','Dream Sports Championship','Dream Sports Foundation','TAFE'];
+const words=['Live coverage','Matchday','Fan campaigns','Regional content','Creator ops','Real-time','Storytelling','Shoot coordination'];
+const dbl=a=>[...a,...a].map(x=>`<span>${esc(x)}</span>`).join('');
+document.getElementById('mq1').innerHTML=dbl(brands);
+document.getElementById('mq2').innerHTML=dbl(words);
+
+const stats=[
+ {v:2,s:'M+',p:'Followers managed on The Bharat Army, Team India\'s largest supporter group',w:'92%'},
+ {v:3,s:'M',p:'Impressions on a single India vs England meme during the 2023 World Cup',w:'100%'},
+ {v:100,s:'K+',p:'Fans who took part in the IPL 2024 Awards campaign',w:'78%'},
+ {v:1,s:'M',p:'Cumulative views on the Hyderabad Toofans three-episode documentary',w:'70%'},
+ {v:37,s:'%',p:'Follower growth for Punjab FC across ISL 2024–25',w:'60%'},
+ {v:5,s:' yrs',p:'Across sports, entertainment and consumer brands, from Wipro to TAFE',w:'50%'}];
+document.getElementById('tele').innerHTML=stats.map(s=>`<div class="stat"><div class="v wide"><span class="n" data-v="${s.v}">0</span><small>${esc(s.s)}</small></div><p>${esc(s.p)}</p><div class="bar"><i style="--w:${s.w};width:${s.w}"></i></div></div>`).join('');
+
+const stints=[
+ {l:'FORMATION LAP',t:'Madras Christian College',r:'Bachelor of Computer Applications',w:'2018 – 2021',b:['University of Madras degree in computer applications','Learnt to build for the web, then taught myself 50+ JavaScript and React projects','Digital marketing certifications from Google and Rajasthan Royals','Full story in the Paddock school section below']},
+ {l:'PRACTICE',t:'Wipro',r:'Technical Support Engineer',w:'Nov 2021 – Mar 2023',b:['Client coordination and software troubleshooting','Built the process discipline: tracking, escalation, clear comms']},
+ {l:'QUALIFYING',t:'Sportwalk',r:'Social Media Manager & Content Creator',w:'Mar 2023 – May 2024',b:['Led planning and live match coverage for The Bharat Army (2M+ followers)','ICC Men\'s Cricket World Cup 2023, Asian Games 2023, IPL 2024','Siechem Madurai Panthers (TNPL 2023), Fan2Play and Sportasy apps','Show producer for live fan reactions']},
+ {l:'RACE',t:'Meraki Sport & Entertainment',r:'Associate · Digital & Social Media',w:'Oct 2024 – Jun 2026',b:['Delhi Toofans: primary client contact, season-level planning','Hyderabad Toofans: documentary series, 1M cumulative views; on-ground shoots with Indian hockey stars','SunRisers Hyderabad: Telugu content and live Telugu tweets','Punjab FC, Roundglass Sports, PWR DUPR India Masters']},
+ {l:'CURRENT STINT',t:'TAFE',r:'Senior Executive · Communications & Digital Marketing',w:'Jun 2026 – now',b:['Leads digital communications and social media for TAFE brands','Massey Mitti Ke Matwale: a 28-episode TAFE Original micro-drama series','Community storytelling campaigns built on fan and farmer stories','Influencer programmes and testimonial video shoots'],now:1},
+ {l:'NEXT',t:'Your team?',r:'Social · Content · Live coverage',w:'2027 →',b:['Matchday and race-weekend live ops','Player, athlete and partner content','Fan growth across Indian languages','Let\'s build it together'],next:1}];
+document.getElementById('stints').innerHTML=stints.map((s,i)=>`<article class="stint${s.now?' now':''}"${s.next?' style="border-style:dashed"':''}><div class="lapn">LAP ${String(i+1).padStart(2,'0')} · ${esc(s.l)}</div><h3 class="wide">${esc(s.t)}</h3><p class="role">${esc(s.r)}</p><p class="when">${esc(s.w)}</p><ul>${s.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('');
+
+const work=[
+ ['w00.jpg','The Bharat Army · CWC 2023','Cricket'],
+ ['w02.jpg','The 3M-impression meme · IND v ENG','Cricket'],
+ ['w12.jpg','IPL 2024 Awards results','Cricket'],
+ ['w01.jpg','Punjab FC matchday','Football'],
+ ['w07.jpg','Big Sher Challenge','Football'],
+ ['w15.jpg','Guess the Sher','Football']
+].map(([s,t,c,v])=>({src:P(s),t,c,v:v||''}));
+/* video helpers: Instagram reel/post, YouTube or .mp4 */
+const embed=u=>{if(!u)return null;let m=u.match(/instagram\.com\/(?:[\w.]+\/)?(reel|reels|p|tv)\/([\w-]+)/);if(m)return{k:'if',src:`https://www.instagram.com/${m[1]==='reels'?'reel':m[1]}/${m[2]}/embed`};m=u.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);if(m)return{k:'if',src:`https://www.youtube.com/embed/${m[1]}?rel=0`};if(/\.(mp4|webm)(\?|$)/i.test(u))return{k:'v',src:u};return null};
+/* Dream Sports Championship 2026: paste reel links into u */
+const REELS=[
+ {id:'DYSTxCuhQBz',t:'Finals promo',s:'Minerva Academy vs Punjab FC: who wins the battle for glory?',g:'PROMO'},
+ {id:'DYXbHrGheu7',t:'Punjab FC three-peat',s:'',g:'CHAMPIONS'},
+ {id:'DYRwZ5Uth1L',t:'Semi-finals recap',s:'',g:'RECAP'},
+ {id:'DYSF3e2hOMw',t:'Keepy-uppy challenge',s:'',g:'FUN'},
+ {id:'DYT1RAvhF0b',t:'Finalists reflex test',s:'',g:'FUN'},
+ {id:'DYUsn3-BrdD',t:'"First time was so nice"',s:'',g:'FUN'},
+ {id:'DYUHT7shEea',t:'Final day in Goa',s:'',g:'PROMO'},
+ {id:'DYR5WDuhbSI',t:'Mazhar Ahmed, FIFA consultant',s:'',g:'INTERVIEW'}];
+const rcard=(r,i)=>`<a class="rc${i===0?' lr':''}" href="https://www.instagram.com/reel/${r.id}/" target="_blank" rel="noopener" data-reel="${r.id}" data-t="${esc(r.t)}"><img loading="lazy" src="assets/dsc/${r.id}.jpg" alt="${esc(r.t)}"><span class="tg">${r.g}</span><span class="pl" aria-hidden="true">▶</span><b>${esc(r.t)}${r.s?`<small>${esc(r.s)}</small>`:''}</b></a>`;
+document.getElementById('reels').innerHTML=rcard(REELS[0],0)+'<div class="rest">'+REELS.slice(1).map((r,i)=>rcard(r,i+1)).join('')+`<a class="more" href="https://www.instagram.com/dreamsportsfoundation/" target="_blank" rel="noopener"><span class="stack" aria-hidden="true"><img src="assets/dsc/DYUHT7shEea.jpg" alt=""><img src="assets/dsc/DYXbHrGheu7.jpg" alt=""><img src="assets/dsc/DYSF3e2hOMw.jpg" alt=""></span><span class="ig">INSTAGRAM</span><span><span class="big3"><i>+ more</i>DSC 2026 reels</span><span class="go">@dreamsportsfoundation<b>→</b></span></span></a></div>`;
+{for(const rc of document.querySelectorAll('.rc[data-reel]')){let v=null,bad=false;rc.addEventListener('mouseenter',()=>{if(bad||RM)return;if(!v){v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto';v.src='assets/dsc/'+rc.dataset.reel+'.mp4';v.className='hv';v.onerror=()=>{bad=true;v.remove()};rc.insertBefore(v,rc.querySelector('.tg'))}v.play().catch(()=>{})});rc.addEventListener('mouseleave',()=>{if(v){v.pause()}})}}
+{const box=document.getElementById('reels'),hero=box.querySelector('.lr'),rest=box.querySelector('.rest');const fit=()=>{if(innerWidth>1000){hero.style.aspectRatio='auto';hero.style.height=rest.offsetHeight+'px'}else{hero.style.aspectRatio='';hero.style.height=''}};const roD=new ResizeObserver(fit);roD.observe(rest);}
+const TWEETS=[['2042608057444897182','Scoreboard ni parigethinche Race Gurram 🐎🔥','10 Apr 2026 · 38K views'],['2050871381425107341','Back in his KINGDOM 🔥 · Cummins returns to Uppal','3 May 2026 · SRH vs KKR'],['2042445327010324666','Puli in Punjab 💪🧡','9 Apr 2026 · 64K views'],['2039768922443104732','Mana biryani after a terrific performance >>','2 Apr 2026 · 8K likes'],['2037826073703133270','Mana Pocket Dynamo ready ga unnadu! Orange Army, meeru ready aa? 🔥🧡','Mar 2026'],['2039763638740037697','Reddy unnaadu ga','2 Apr 2026'],['2047630783817687246','Vastunnadu','24 Apr 2026'],['2043624251383742896','Maa Orange Army 🧡','Apr 2026']];
+document.getElementById('tweets').innerHTML=TWEETS.map(([id,txt,m])=>`<div class="tw rv"><blockquote class="twitter-tweet" data-theme="dark" data-dnt="true"><p lang="te">${esc(txt)}</p><a href="https://x.com/SunRisers/status/${id}">View on X · @SunRisers →</a></blockquote><div class="meta">${esc(m)}</div></div>`).join('');
+{const w=document.createElement('script');w.async=true;w.src='https://platform.twitter.com/widgets.js';document.body.appendChild(w)}
+const TEAMS=[['The Bharat Army','Cricket · 2023–24 · Sportwalk','Live match coverage for Team India\'s biggest fan group, <em>1.1M → 1.2M</em> followers in the 2023 World Cup','https://www.instagram.com/thebharatarmy/','assets/logos/bharatarmy.png'],['Siechem Madurai Panthers','Cricket · TNPL 2023 · Sportwalk','Matchday content, player features and fan engagement, on ground with the squad','https://www.instagram.com/maduraipanthers/','assets/logos/madurai.png'],['Asian Games 2023','Multi-sport · Hangzhou · Sportwalk','Campaign and live coverage of India\'s Asian Games run, across every sport the contingent played','https://www.instagram.com/sportwalkstudio/','assets/logos/asiangames.png'],['Sportwalk Media','Cricket · IPL 2025 · On-camera host','Fronted the page as MC through the IPL 2025 season, including a viral reel at <em>5M</em> views','https://www.instagram.com/sportwalkmedia/','assets/logos/sportwalk.png'],['Delhi Toofans','Volleyball · Prime Volleyball League · Meraki','Primary client lead, <em>season-level</em> social planning and end-to-end account coordination','https://www.instagram.com/delhitoofansofficial/','assets/logos/delhitoofans.png'],['Hyderabad Toofans','Hockey · Hockey India League · Meraki','Season 1 promotions and the Dil Se Toofan docu-series, <em>1M</em> cumulative views','https://www.instagram.com/hyderabadtoofans/','assets/logos/hyderabadtoofans.png'],['PWR DUPR India Masters','Pickleball · Pickleball World Rankings · Meraki','Tournament coverage, rankings and player spotlights for one of India\'s biggest pickleball events','https://www.instagram.com/pickleballworldrankings/','assets/logos/pwr.png'],['Punjab FC','Football · ISL 2024–25 · Meraki','Matchday and sponsor content plus fan campaigns, <em>+37%</em> followers in the season','https://www.instagram.com/rgpunjabfc/','assets/logos/punjabfc.png'],['Roundglass Sports','Football · Player development · Meraki','Regular social updates on player development stories, training highlights and match days, in one consistent brand voice','https://www.instagram.com/roundglass_sports/','assets/logos/roundglass.png'],['Chennai Blitz','Volleyball · PVL 2025 Auction · Freelance','Ran the auction-week social takeover: retention reveal, countdowns, live signings and the full Class of 2025 squad drop','https://www.instagram.com/chennaiblitz/','assets/logos/chennaiblitz.png']];
+document.getElementById('ts').innerHTML=TEAMS.map(([n,m,d,u,img])=>`<li class="rv"><a href="${u}" target="_blank" rel="noopener"><span class="nm">${esc(n)}<small>${esc(m)}</small></span><span class="ds">${d}</span><span class="th${img?'':' ty'}">${img?`<img loading="lazy" src="${img}" alt="${esc(n)}">`:n.split(' ').map(w=>w[0]).join('').slice(0,2)}</span><span class="ar" aria-hidden="true">→</span></a></li>`).join('');
+const grid=document.getElementById('grid');
+grid.innerHTML=work.map((w,i)=>`<button class="card" type="button" data-i="${i}" data-c="${esc(w.c)}">${embed(w.v)?'<span class="pl" aria-hidden="true">▶</span>':''}<img loading="lazy" src="${esc(w.src)}" alt="${esc(w.t)}"><span class="cap"><b>${esc(w.t)}</b><span>${esc(w.c)}${embed(w.v)?' · play video':''}</span></span></button>`).join('');
+grid.querySelectorAll('img').forEach(im=>im.addEventListener('error',()=>{const ph=document.createElement('div');ph.className='ph';ph.textContent=im.alt+'';im.replaceWith(ph)}));
+
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img'),lbp=lb.querySelector('p');let cur=0;
+const vis=()=>[...grid.querySelectorAll('.card:not(.hide)')].map(c=>+c.dataset.i);
+const lbf=document.getElementById('lbf');
+const show=i=>{cur=i;const w=work[i],e=embed(w.v);lbf.querySelectorAll('iframe,video,a.ig').forEach(x=>x.remove());lbi.style.display=e?'none':'';if(e){const el=document.createElement(e.k==='if'?'iframe':'video');el.src=e.src;if(e.k==='if'){el.className='frame';el.allow='autoplay; encrypted-media; picture-in-picture';el.allowFullscreen=true}else{el.className='vid';el.controls=true;el.autoplay=true;el.playsInline=true}lbf.prepend(el);const a=document.createElement('a');a.className='ig';a.href=w.v;a.target='_blank';a.rel='noopener';a.textContent='Open original →';lbf.append(a)}else{lbi.src=w.src;lbi.alt=w.t}lbp.textContent=w.t+' · '+w.c};
+const closeLb=()=>{lb.classList.remove('open');lbf.querySelectorAll('iframe,video').forEach(x=>x.remove())};
+const step=d=>{const v=vis();show(v[(v.indexOf(cur)+d+v.length)%v.length])};
+grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;show(+c.dataset.i);lb.classList.add('open');lb.querySelector('.x').focus()});
+lb.querySelector('.x').onclick=closeLb;
+lb.querySelector('.pv').onclick=()=>step(-1);lb.querySelector('.nx').onclick=()=>step(1);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+const YT=id=>`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const films={'v-mitti':[['rCMfqGKlCSI','Episode 1','PLKPcqraTwmpQ']],'v-dst':[['7ziCtdCcsNY','Docu-series trailer'],['SEkoT-fUQ8o','Episode 1 · Dawn of the Toofans'],['UL_AaD6t1L4','Episode 2 · Turning the Tide'],['fn803aBLlg0','Episode 3 · Until the Last Whistle']]};
+for(const [box,list] of Object.entries(films)){document.getElementById(box).innerHTML=list.map(([id,t,pl],i)=>`<button type="button" class="vid${box==='v-mitti'?' big':''}" data-id="${id}" data-pl="${pl||''}" data-t="${esc(t)}"><img loading="lazy" src="${YT(id)}" alt="${esc(t)}"><span class="pl" aria-hidden="true">▶</span><b>${esc(t)}</b></button>`).join('')}
+document.addEventListener('click',e=>{const rc=e.target.closest('.rc');if(rc&&location.protocol==='https:'){e.preventDefault();work.push({src:'assets/dsc/'+rc.dataset.reel+'.jpg',t:rc.dataset.t,c:'Dream Sports Championship 2026',v:rc.href});show(work.length-1);lb.classList.add('open');return}});
+document.addEventListener('click',e=>{const v=e.target.closest('.vid');if(!v)return;const id=v.dataset.id,pl=v.dataset.pl;const watch=`https://www.youtube.com/watch?v=${id}${pl?'&list='+pl:''}`;if(location.protocol!=='https:'){window.open(watch,'_blank','noopener');return}work.push({src:YT(id),t:v.dataset.t,c:'Video',v:watch});show(work.length-1);lb.classList.add('open')});
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+const cls=[['P4','Hyderabad Toofans · Dil Se Toofan','Three-episode series for the hockey franchise\'s Season 1, 1M cumulative views'],['P5','PWR DUPR India Masters','Content and audience education for one of India\'s biggest pickleball tournaments'],['P6','Delhi Toofans','Primary client-facing lead for season-level social planning'],['P7','SunRisers Hyderabad','Telugu-localised content and live Telugu match tweets'],['P8','The Bharat Army Ultimate Predictor','Prediction game across tournaments that grew sign-ups and the email list'],['P9','Siechem Madurai Panthers · TNPL 2023','Matchday content, player features and fan engagement']];
+document.getElementById('classified').innerHTML=cls.map(c=>`<div class="rv"><span class="pos">${c[0]}</span><b>${esc(c[1])}</b><span>${esc(c[2])}</span></div>`).join('');
+
+const sectors=[['SECTOR 1','Live, under pressure','Real-time match updates and live tweeting across World Cups, IPL, ISL and the Hockey India League. I know what a 30-second window feels like.'],['SECTOR 2','Speaks the fans\' language','Tamil, English and Hindi, plus Telugu content for SunRisers Hyderabad. India is sport\'s fastest-growing audience, and I can talk to it natively.'],['SECTOR 3','Shoots, creators, partners','Coordinated testimonial shoots, on-ground productions with national-team athletes, influencer programmes and sponsor deliverables.'],['FINISH','Strategy to scorecard','Content calendars, campaign builds and reporting with Meta Business Suite and GA4, so every post has a job and a number behind it.']];
+document.getElementById('sectors').innerHTML=sectors.map(s=>`<div class="sector rv"><div class="sn">${s[0]}</div><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></div>`).join('');
+document.getElementById('kit').innerHTML=['Social strategy','Live match coverage','Campaign planning','Content calendars','Regional localisation','Influencer marketing','Shoot coordination','Meta Ads','Meta Business Suite','Google Analytics 4','Search Console','Tag Manager','Adobe Creative Suite','Canva','CapCut','AI tools'].map(k=>`<span>${esc(k)}</span>`).join('');
+
+document.getElementById('copy').onclick=async e=>{try{await navigator.clipboard.writeText('naveenbalaji786@gmail.com');e.target.textContent='Copied ✓'}catch(_){e.target.textContent='Select the address above'}};
+
+/* reveal + counters */
+const count=el=>{const v=+el.dataset.v,t0=performance.now(),d=RM?0:1600;const f=t=>{const k=d?Math.min(1,(t-t0)/d):1;el.textContent=Math.round(v*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');const n=e.target.querySelector('.n');if(n)count(n);io.unobserve(e.target)}),{threshold:.2});
+document.querySelectorAll('.rv,.stat,.school .mod').forEach(el=>io.observe(el));
+
+/* lap counter + progress */
+const secs=['top','telemetry','season','school','garage','teams','dsc','telugu','podium','pitwall','radio'];
+const lap=document.getElementById('lap'),prog=document.getElementById('prog');
+const onScroll=()=>{const h=document.documentElement;prog.style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight)})`;let k=0;secs.forEach((id,i)=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<innerHeight*.5)k=i});lap.textContent=`LAP ${String(k+1).padStart(2,'0')}/11`};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* cursor */
+const c1=document.querySelector('.cur'),c2=document.querySelector('.cur2');let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;c1.style.transform=`translate(${mx-4}px,${my-4}px)`});
+document.addEventListener('mouseover',e=>c2.classList.toggle('big',!!e.target.closest('a,button,.card')));
+const loopC=()=>{rx+=(mx-rx)*.15;ry+=(my-ry)*.15;c2.style.transform=`translate(${rx-21}px,${ry-21}px)`;requestAnimationFrame(loopC)};
+c1.style.left=c2.style.left='0';c1.style.top=c2.style.top='0';loopC();
+
+/* speed streaks */
+const cv=document.getElementById('streaks'),cx=cv.getContext('2d');let W,H,lines=[],speed=1,lastY=scrollY;
+const rs=()=>{W=cv.width=cv.offsetWidth*devicePixelRatio;H=cv.height=cv.offsetHeight*devicePixelRatio;lines=Array.from({length:70},()=>({x:Math.random()*W,y:Math.random()*H,l:40+Math.random()*260,v:2+Math.random()*9,r:Math.random()<.18}))};
+const ro=new ResizeObserver(rs);ro.observe(cv);
+addEventListener('scroll',()=>{speed=Math.min(8,1+Math.abs(scrollY-lastY)*.15);lastY=scrollY},{passive:true});
+const draw=()=>{cx.clearRect(0,0,W,H);for(const s of lines){s.x-=s.v*speed*devicePixelRatio;if(s.x+s.l<0){s.x=W+Math.random()*200;s.y=Math.random()*H}const g=cx.createLinearGradient(s.x,0,s.x+s.l,0);g.addColorStop(0,s.r?'rgba(255,58,29,.9)':'rgba(243,241,234,.5)');g.addColorStop(1,'rgba(0,0,0,0)');cx.strokeStyle=g;cx.lineWidth=(s.r?2:1)*devicePixelRatio;cx.beginPath();cx.moveTo(s.x,s.y);cx.lineTo(s.x+s.l,s.y);cx.stroke()}speed+=(1-speed)*.05;if(!RM)requestAnimationFrame(draw)};
+draw();
+
+/* hero intro */
+const heroIn=()=>{if(window.gsap&&!RM){gsap.from('.hero h1 .row span',{yPercent:110,duration:1.1,ease:'expo.out',stagger:.12});gsap.from('.livery .panel',{xPercent:120,skewX:-30,duration:1.1,ease:'expo.out'});gsap.from('#heroimg',{xPercent:60,opacity:0,duration:1.2,delay:.15,ease:'expo.out'});gsap.from('.livery .num,.livery .tag,.hero .meta',{opacity:0,y:30,duration:.9,delay:.4,stagger:.1})}};
+
+/* sound (Web Audio, generated, no files) */
+const SND={ctx:null,on:false};
+try{SND.on=localStorage.getItem('nb_snd')==='1'}catch(_){}
+const sndBtn=document.getElementById('snd');
+const sndUI=()=>{sndBtn.textContent=SND.on?'SOUND ON':'SOUND OFF';sndBtn.setAttribute('aria-pressed',SND.on)};
+const actx=()=>{if(!SND.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;SND.ctx=new C()}if(SND.ctx.state==='suspended')SND.ctx.resume();return SND.ctx};
+const setSnd=v=>{SND.on=v;try{localStorage.setItem('nb_snd',v?'1':'0')}catch(_){}sndUI();if(v)actx()};
+sndBtn.onclick=()=>{setSnd(!SND.on);if(SND.on)tick(1400)};sndUI();
+function beep(f=760,d=.2,v=.18){const c=SND.on&&actx();if(!c)return;const o=c.createOscillator(),g=c.createGain(),t=c.currentTime;o.type='square';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.02)}
+function tick(f=2200){const c=SND.on&&actx();if(!c)return;const o=c.createOscillator(),g=c.createGain(),t=c.currentTime;o.type='triangle';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.5,t+.05);g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.001,t+.06);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.08)}
+function noiseBuf(c,sec){const b=c.createBuffer(1,c.sampleRate*sec,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
+function driveBy(){const c=SND.on&&actx();if(!c)return;const t=c.currentTime,D=2.4;
+ const out=c.createGain();out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(.5,t+.25);out.gain.setValueAtTime(.5,t+.9);out.gain.exponentialRampToValueAtTime(.001,t+D);
+ const pan=c.createStereoPanner?c.createStereoPanner():null;if(pan){pan.pan.setValueAtTime(-.9,t);pan.pan.linearRampToValueAtTime(.9,t+1.6);out.connect(pan).connect(c.destination)}else out.connect(c.destination);
+ const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(900,t);lp.frequency.linearRampToValueAtTime(4200,t+.8);lp.frequency.exponentialRampToValueAtTime(700,t+D);lp.Q.value=4;lp.connect(out);
+ const ws=c.createWaveShaper(),cv=new Float32Array(256);for(let i=0;i<256;i++){const x=i/128-1;cv[i]=Math.tanh(3*x)}ws.curve=cv;ws.connect(lp);
+ // engine: rising revs with two upshifts, then doppler drop
+ [[1,.55],[2,.25],[0.5,.35]].forEach(([m,v])=>{const o=c.createOscillator(),g=c.createGain();o.type='sawtooth';const f=o.frequency;
+  f.setValueAtTime(110*m,t);f.exponentialRampToValueAtTime(320*m,t+.42);f.setValueAtTime(230*m,t+.44);f.exponentialRampToValueAtTime(390*m,t+.82);f.setValueAtTime(290*m,t+.84);f.exponentialRampToValueAtTime(460*m,t+1.12);f.exponentialRampToValueAtTime(190*m,t+D);
+  g.gain.value=v;o.connect(g).connect(ws);o.start(t);o.stop(t+D)});
+ // tyre/air whoosh
+ const n=c.createBufferSource();n.buffer=noiseBuf(c,D);const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.setValueAtTime(600,t);bp.frequency.exponentialRampToValueAtTime(2600,t+1.1);bp.frequency.exponentialRampToValueAtTime(500,t+D);bp.Q.value=.8;const ng=c.createGain();ng.gain.setValueAtTime(0,t);ng.gain.linearRampToValueAtTime(.35,t+1.05);ng.gain.exponentialRampToValueAtTime(.001,t+D);n.connect(bp).connect(ng).connect(pan||c.destination);n.start(t);n.stop(t+D)}
+/* lights out */
+const L=document.getElementById('lights'),pods=L.querySelectorAll('.pod');let ended=false,started=false,autoT;
+const end=()=>{if(ended)return;ended=true;clearTimeout(autoT);L.classList.add('done');heroIn()};
+document.getElementById('skip').onclick=end;
+const runLights=()=>{if(started)return;started=true;clearTimeout(autoT);L.classList.add('run');L.querySelector('.lt').textContent='FORMATION LAP COMPLETE';
+ pods.forEach((p,i)=>setTimeout(()=>{p.classList.add('on');beep(700,.22)},400+i*600));
+ setTimeout(()=>{pods.forEach(p=>{p.classList.remove('on');p.classList.add('grn')});L.classList.add('go');L.querySelector('.lt').textContent='GREEN LIGHT · AND AWAY WE GO';beep(1320,.35,.14);driveBy();setTimeout(end,1500)},400+5*600+700+Math.random()*600)};
+document.getElementById('ignite').onclick=()=>{setSnd(true);runLights()};
+let seen=false;try{seen=sessionStorage.getItem('nb_lights')==='1';sessionStorage.setItem('nb_lights','1')}catch(_){}
+if(RM||seen){L.style.display='none';ended=true;heroIn()}else{L.querySelector('.lt').textContent='ENGINES READY';autoT=setTimeout(runLights,5000)}
+/* little ui ticks when sound is on */
+document.addEventListener('pointerenter',e=>{const t=e.target;if(t.matches&&t.matches('.rc,.more,.ts a,.vid,.btn,nav.top ul a'))tick()},true);
+
+/* gsap scroll work */
+if(!(window.gsap&&window.ScrollTrigger)||RM)document.documentElement.classList.add('nogsap');
+if(window.gsap&&window.ScrollTrigger&&!RM){
+ gsap.registerPlugin(ScrollTrigger);
+ const mm=gsap.matchMedia();
+ mm.add('(min-width: 861px)',()=>{
+  const tr=document.getElementById('stints');
+  const dist=()=>tr.scrollWidth-innerWidth+innerWidth*.1;
+  gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'.s-pin',start:'top top',end:()=>'+='+dist(),pin:true,scrub:.6,invalidateOnRefresh:true,onUpdate:s=>{document.getElementById('car').style.left=`calc(${s.progress*100}% - 6px)`}}});
+ });
+ gsap.to('.hero h1',{yPercent:-18,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+ gsap.to('.livery',{yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+ gsap.fromTo('#radio h2',{xPercent:-30},{xPercent:0,ease:'none',scrollTrigger:{trigger:'#radio',start:'top bottom',end:'center center',scrub:true}});
+ addEventListener('load',()=>ScrollTrigger.refresh());
+}
+}
+</script>
+</body>
 </html>
-
-
-
-
-
-
-
