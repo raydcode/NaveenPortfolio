@@ -617,12 +617,18 @@ html{overflow-x:clip}header.hero,section,.band{overflow-x:clip}.more,.livery{con
 <div id="lb" role="dialog" aria-modal="true" aria-label="Work viewer"><button class="x" type="button" aria-label="Close">✕</button><button class="pv" type="button" aria-label="Previous">←</button><figure style="margin:0" id="lbf"><img alt=""><p></p></figure><button class="nx" type="button" aria-label="Next">→</button></div>
 
 <script>
-/* haptics: Android vibration API, iOS 18+ switch-tap fallback */
-(()=>{const nv=navigator.vibrate&&navigator.vibrate.bind(navigator);let lab=null;
-const ios=!nv&&/iP(hone|ad|od)/.test(navigator.userAgent);
-if(ios){const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.id='hapsw';i.style.cssText='position:fixed;left:-99px;opacity:0;pointer-events:none';lab=document.createElement('label');lab.htmlFor='hapsw';lab.style.cssText='position:fixed;left:-99px;opacity:0;pointer-events:none';lab.setAttribute('aria-hidden','true');addEventListener('DOMContentLoaded',()=>{document.body.append(i,lab)})}
-window.hap=p=>{try{if(nv)nv(p);else if(lab&&lab.isConnected)lab.click()}catch(_){}};
-document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;const t=e.target.closest&&e.target.closest('a,button,.card,.rc,.vid,[role=button]');if(t)hap(8)},{passive:true});
+/* haptics: Android vibration API, iOS 18+ Safari switch-tap, visual kick everywhere (desktop has no vibration motor) */
+(()=>{const nv=navigator.vibrate&&navigator.vibrate.bind(navigator);
+const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let lab=null;const mk=()=>{if(lab||!ios||!document.body)return;const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.id='hapsw';i.tabIndex=-1;i.setAttribute('aria-hidden','true');i.style.cssText='position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none';lab=document.createElement('label');lab.htmlFor='hapsw';lab.setAttribute('aria-hidden','true');lab.style.cssText='position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none';document.body.append(i,lab)};
+document.readyState==='loading'?addEventListener('DOMContentLoaded',mk):mk();
+const st=document.createElement('style');st.textContent='.kick{animation:kick .18s ease-out}@keyframes kick{40%{transform:scale(.94)}}.shake{animation:shake .32s cubic-bezier(.36,.07,.19,.97)}@keyframes shake{20%{transform:translate(-3px,1px)}40%{transform:translate(3px,-1px)}60%{transform:translate(-2px,1px)}80%{transform:translate(2px,0)}}@media(prefers-reduced-motion:reduce){.kick,.shake{animation:none}}';document.head.appendChild(st);
+const iosTap=()=>{try{mk();lab&&lab.click()}catch(_){}};
+const shake=()=>{const o=document.querySelector('#race.on')||[...document.querySelectorAll('#lights')].find(e=>e.offsetParent!==null&&getComputedStyle(e).display!=='none');if(!o)return;o.classList.remove('shake');void o.offsetWidth;o.classList.add('shake')};
+window.hap=(p,el)=>{try{if(nv)nv(p);else if(ios)iosTap();if(Array.isArray(p)||p>=30)shake()}catch(_){}};
+const SEL='a,button,.card,.rc,.vid,[role=button]';
+document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest(SEL);if(!t)return;t.classList.remove('kick');void t.offsetWidth;t.classList.add('kick');if(nv&&e.pointerType!=='mouse')nv(8)},{passive:true});
+if(ios)document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest(SEL))iosTap()},true);
 })();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
