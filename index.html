@@ -60,7 +60,7 @@ h3{margin:0}
 #prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--hot);z-index:60}
 
 /* ---------- nav ---------- */
-nav.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(4vw,16px);mix-blend-mode:difference}
+nav.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(4vw,16px);background:rgba(11,11,13,.8);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid rgba(243,241,234,.08);box-shadow:0 8px 30px -12px rgba(0,0,0,.6)}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-stretch:125%;font-variation-settings:"wdth" 125;font-size:20px}
 .logo b{display:grid;place-items:center;width:40px;height:40px;border:2px solid var(--ink);border-radius:50%;font-size:14px;transform:skewX(-10deg)}
 nav.top ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
@@ -616,6 +616,15 @@ html{overflow-x:clip}header.hero,section,.band{overflow-x:clip}.more,.livery{con
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="Work viewer"><button class="x" type="button" aria-label="Close">✕</button><button class="pv" type="button" aria-label="Previous">←</button><figure style="margin:0" id="lbf"><img alt=""><p></p></figure><button class="nx" type="button" aria-label="Next">→</button></div>
 
+<script>
+/* haptics: Android vibration API, iOS 18+ switch-tap fallback */
+(()=>{const nv=navigator.vibrate&&navigator.vibrate.bind(navigator);let lab=null;
+const ios=!nv&&/iP(hone|ad|od)/.test(navigator.userAgent);
+if(ios){const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.id='hapsw';i.style.cssText='position:fixed;left:-99px;opacity:0;pointer-events:none';lab=document.createElement('label');lab.htmlFor='hapsw';lab.style.cssText='position:fixed;left:-99px;opacity:0;pointer-events:none';lab.setAttribute('aria-hidden','true');addEventListener('DOMContentLoaded',()=>{document.body.append(i,lab)})}
+window.hap=p=>{try{if(nv)nv(p);else if(lab&&lab.isConnected)lab.click()}catch(_){}};
+document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;const t=e.target.closest&&e.target.closest('a,button,.card,.rc,.vid,[role=button]');if(t)hap(8)},{passive:true});
+})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
@@ -715,7 +724,7 @@ document.querySelectorAll('.rv,.stat,.school .mod').forEach(el=>io.observe(el));
 /* lap counter + progress */
 const secs=['top','telemetry','season','school','garage','teams','dsc','telugu','podium','pitwall','pitstop','radio'];
 const lap=document.getElementById('lap'),prog=document.getElementById('prog');
-const onScroll=()=>{const h=document.documentElement;prog.style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight)})`;let k=0;secs.forEach((id,i)=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<innerHeight*.5)k=i});lap.textContent=`LAP ${String(k+1).padStart(2,'0')}/${String(secs.length).padStart(2,'0')}`};
+const onScroll=()=>{const h=document.documentElement;prog.style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight)})`;let k=0;secs.forEach((id,i)=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<innerHeight*.5)k=i});{const nt=`LAP ${String(k+1).padStart(2,'0')}/${String(secs.length).padStart(2,'0')}`;if(lap.textContent!==nt){if(lap.dataset.h)hap(6);lap.dataset.h=1;lap.textContent=nt}}};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 /* cursor */
@@ -763,8 +772,8 @@ const L=document.getElementById('lights'),pods=L.querySelectorAll('.pod');let en
 const end=()=>{if(ended)return;ended=true;clearTimeout(autoT);L.classList.add('done');heroIn()};
 document.getElementById('skip').onclick=end;
 const runLights=()=>{if(started)return;started=true;clearTimeout(autoT);L.classList.add('run');L.querySelector('.lt').textContent='FORMATION LAP COMPLETE';
- pods.forEach((p,i)=>setTimeout(()=>{p.classList.add('on');beep(700,.22)},400+i*600));
- setTimeout(()=>{pods.forEach(p=>{p.classList.remove('on');p.classList.add('grn')});L.classList.add('go');L.querySelector('.lt').textContent='GREEN LIGHT · AND AWAY WE GO';beep(1320,.35,.14);driveBy();setTimeout(end,1500)},400+5*600+700+Math.random()*600)};
+ pods.forEach((p,i)=>setTimeout(()=>{p.classList.add('on');beep(700,.22);hap(35)},400+i*600));
+ setTimeout(()=>{pods.forEach(p=>{p.classList.remove('on');p.classList.add('grn')});L.classList.add('go');L.querySelector('.lt').textContent='GREEN LIGHT · AND AWAY WE GO';beep(1320,.35,.14);hap([80,40,160]);driveBy();setTimeout(end,1500)},400+5*600+700+Math.random()*600)};
 document.getElementById('ignite').onclick=()=>{setSnd(true);runLights()};
 let seen=false;try{seen=sessionStorage.getItem('nb_lights')==='1';sessionStorage.setItem('nb_lights','1')}catch(_){}
 if(RM||seen){L.style.display='none';ended=true;heroIn()}else{L.querySelector('.lt').textContent='ENGINES READY';autoT=setTimeout(runLights,5000)}
@@ -796,10 +805,10 @@ const save=href=>{const a=document.createElement('a');a.href=href;a.download='Na
 document.querySelectorAll('[data-dl]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const href=b.getAttribute('href');
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){save(href);return}
  if(busy)return;busy=true;R.className='on';void R.offsetWidth;
- try{beep(520,.12);setTimeout(()=>beep(980,.35),160);setTimeout(()=>driveBy(),260)}catch(_){}
+ hap([15,25,15,25,15,25,15,25,90]);try{beep(520,.12);setTimeout(()=>beep(980,.35),160);setTimeout(()=>driveBy(),260)}catch(_){}
  requestAnimationFrame(()=>R.classList.add('go'));
  setTimeout(()=>save(href),1100);
- setTimeout(()=>R.classList.add('fin'),1650);
+ setTimeout(()=>{R.classList.add('fin');hap([40,60,40,60,120])},1650);
  const close=()=>{R.className='';busy=false;R.removeEventListener('click',close)};
  setTimeout(()=>R.addEventListener('click',close),1700);setTimeout(close,3600);
 }));})();
