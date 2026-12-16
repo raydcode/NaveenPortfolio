@@ -314,6 +314,54 @@ footer{padding:26px max(5vw,18px);display:flex;flex-wrap:wrap;gap:12px;justify-c
 /* reveal */
 .rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
+
+/* resume pit stop */
+#pitstop{background:var(--bg2);position:relative;overflow:hidden}
+#pitstop .pgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+#pitstop .lead{max-width:560px}
+.dlr{position:relative;display:inline-flex;align-items:center;gap:14px;min-height:64px;padding:18px 30px;border-radius:999px;border:0;background:var(--hot);color:#0b0b0d;font:800 16px "JetBrains Mono",monospace;letter-spacing:.06em;cursor:pointer;text-decoration:none;overflow:hidden;box-shadow:0 10px 40px -10px rgba(255,58,29,.7);transition:transform .2s}
+.dlr:hover{transform:translateY(-3px)}
+.dlr::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);animation:sheen 2.8s infinite}
+@keyframes sheen{60%,100%{transform:translateX(120%)}}
+.dlr .ar{display:inline-block;transition:transform .2s}.dlr:hover .ar{transform:translateY(3px)}
+.pspec{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;font:700 12px "JetBrains Mono",monospace;color:var(--mute)}
+.pspec b{color:var(--ink)}
+.pbox{position:relative;border:1px solid var(--line);border-radius:18px;padding:26px 26px 18px;background:linear-gradient(180deg,#18181d,#0f0f12)}
+.pbox .lbl{font:700 12px "JetBrains Mono",monospace;color:var(--hot);margin-bottom:10px;display:flex;justify-content:space-between}
+.pbox .lane{position:relative;height:110px;border-bottom:6px solid transparent;border-image:repeating-linear-gradient(90deg,#ff3a1d 0 22px,#f3f1ea 22px 44px) 6}
+.pbox .car{position:absolute;bottom:2px;left:0;width:230px;animation:idle .18s ease-in-out infinite alternate}
+@keyframes idle{to{transform:translateY(-1.5px)}}
+.pbox .rows{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font:700 12px "JetBrains Mono",monospace;color:var(--mute)}
+.pbox .rows span b{display:block;color:var(--ink);font-size:18px;font-family:Archivo,sans-serif}
+#race{position:fixed;inset:0;z-index:200;display:none;place-items:center;background:rgba(11,11,13,.92);backdrop-filter:blur(6px);overflow:hidden}
+#race.on{display:grid}
+#race .strip{position:absolute;left:0;right:0;top:50%;height:150px;transform:translateY(-30%);border-bottom:8px solid transparent;border-image:repeating-linear-gradient(90deg,#ff3a1d 0 30px,#f3f1ea 30px 60px) 8}
+#race .lines{position:absolute;inset:0;pointer-events:none}
+#race .lines i{position:absolute;height:2px;background:linear-gradient(90deg,transparent,rgba(243,241,234,.7));border-radius:2px;opacity:0}
+#race.go .lines i{animation:zip .5s linear infinite}
+@keyframes zip{0%{transform:translateX(110vw);opacity:0}15%{opacity:1}100%{transform:translateX(-40vw);opacity:0}}
+#race .car{position:absolute;top:50%;left:0;width:min(560px,80vw);transform:translate(-110%,-38%)}
+#race.go .car{animation:drive 1.5s cubic-bezier(.55,0,.25,1) forwards}
+#race.go .wh{animation:spin .12s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drive{0%{transform:translate(-110%,-38%) skewX(0)}35%{transform:translate(calc(50vw - 50%),-38%) skewX(-4deg)}55%{transform:translate(calc(50vw - 45%),-38%) skewX(-8deg)}100%{transform:translate(120vw,-38%) skewX(-14deg)}}
+#race .smoke{position:absolute;top:calc(50% + 40px);left:0;width:100%;height:60px;opacity:0;background:radial-gradient(ellipse at 20% 50%,rgba(243,241,234,.35),transparent 60%),radial-gradient(ellipse at 45% 60%,rgba(243,241,234,.25),transparent 55%),radial-gradient(ellipse at 70% 40%,rgba(243,241,234,.2),transparent 60%);filter:blur(8px)}
+#race.go .smoke{animation:smk 1.6s ease-out .35s forwards}
+@keyframes smk{20%{opacity:1}100%{opacity:0;transform:translateX(-20vw) scale(1.4)}}
+#race .hud{position:absolute;left:50%;bottom:12vh;transform:translateX(-50%);width:min(520px,86vw);text-align:center;font:700 13px "JetBrains Mono",monospace;letter-spacing:.08em;color:var(--ink)}
+#race .bar{height:6px;border-radius:6px;background:rgba(243,241,234,.15);margin-top:12px;overflow:hidden}
+#race .bar b{display:block;height:100%;width:0;background:var(--hot)}
+#race.go .bar b{transition:width 1.5s cubic-bezier(.55,0,.25,1);width:100%}
+#race .done{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:18px;opacity:0;pointer-events:none;text-align:center}
+#race.fin .done{opacity:1;transition:opacity .3s}
+#race.fin .hud,#race.fin .strip,#race.fin .smoke{opacity:0;transition:opacity .25s}
+#race .flag2{width:120px;height:80px;background:conic-gradient(#f3f1ea 25%,#0b0b0d 0 50%,#f3f1ea 0 75%,#0b0b0d 0) 0 0/20px 20px;border-radius:4px;animation:wave .5s ease-in-out infinite alternate;margin:0 auto}
+@keyframes wave{from{transform:skewY(-6deg) rotate(-4deg)}to{transform:skewY(6deg) rotate(4deg)}}
+#race .done h3{margin:0;font-size:clamp(28px,6vw,64px);line-height:1}
+#race .done p{margin:0;font:700 13px "JetBrains Mono",monospace;color:var(--mute)}
+.navdl{white-space:nowrap;margin-right:12px;padding:8px 14px;border-radius:999px;background:var(--hot);color:#0b0b0d!important;font:800 12px "JetBrains Mono",monospace;text-decoration:none;letter-spacing:.04em}
+@media(max-width:1340px){.navdl{display:none}}@media(max-width:1240px) and (min-width:861px){nav.top ul a{padding:10px 6px;font-size:12px}}@media(max-width:1100px) and (min-width:861px){.lap{display:none}nav.top ul{gap:0}}@media(max-width:820px){#pitstop .pgrid{grid-template-columns:1fr;gap:30px}}
+@media(max-width:560px){.dlr{width:100%;justify-content:center;font-size:14px;padding:16px 18px}.pbox .car{width:170px}.pbox .lane{height:84px}.navdl{display:none}#race .strip{height:110px}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.marq .track,.live i{animation:none}#lights{display:none}}
 html.nogsap .s-pin{height:auto;padding:40px 0 70px}html.nogsap .s-track{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px}html.nogsap .stint{scroll-snap-align:start}
 html{overflow-x:clip}header.hero,section,.band{overflow-x:clip}.more,.livery{contain:paint}
@@ -347,7 +395,7 @@ html{overflow-x:clip}header.hero,section,.band{overflow-x:clip}.more,.livery{con
     <li><a href="#pitwall">Pit wall</a></li>
     <li><a href="#radio">Radio</a></li>
   </ul>
-  <span style="display:flex;align-items:center"><span class="lap" id="lap">LAP 01/11</span><button id="snd" type="button" aria-pressed="false">SOUND OFF</button></span>
+  <span style="display:flex;align-items:center"><a class="navdl" href="assets/Naveen_Balaji_Resume.pdf" download="Naveen_Balaji_Resume.pdf" data-dl>RESUME ↓</a><span class="lap" id="lap">LAP 01/12</span><button id="snd" type="button" aria-pressed="false">SOUND OFF</button></span>
 </nav>
 
 <header class="hero" id="top">
@@ -504,6 +552,35 @@ html{overflow-x:clip}header.hero,section,.band{overflow-x:clip}.more,.livery{con
   </div>
 </section>
 
+<section class="band" id="pitstop">
+  <div class="wrap pgrid">
+    <div>
+      <div class="kick">PIT STOP · RESUME</div>
+      <h2 class="wide rv">Take the<br>data home.</h2>
+      <p class="lead rv">Five seasons of live sport, on one page. Grab my resume and send it to whoever runs your pit wall.</p>
+      <a class="dlr" href="assets/Naveen_Balaji_Resume.pdf" download="Naveen_Balaji_Resume.pdf" data-dl>DOWNLOAD RESUME <span class="ar">↓</span></a>
+      <div class="pspec"><span>FORMAT <b>PDF</b></span><span>LENGTH <b>1 PAGE</b></span><span>UPDATED <b>DEC 2026</b></span></div>
+    </div>
+    <div class="pbox" aria-hidden="true">
+      <div class="lbl"><span>PIT LANE · BOX 01</span><span>READY</span></div>
+      <div class="lane"><svg class="car" viewBox="0 0 420 110" aria-hidden="true">
+ <defs><linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a3d"/><stop offset=".55" stop-color="#ff3a1d"/><stop offset="1" stop-color="#b81a05"/></linearGradient></defs>
+ <path d="M28 28h44l4 34H34z" fill="#0b0b0d"/><rect x="22" y="22" width="56" height="9" rx="2" fill="#ff3a1d"/><rect x="22" y="22" width="56" height="3" fill="#f3f1ea"/>
+ <path d="M60 58 L96 44 L150 40 L176 26 L214 24 L232 40 L300 44 L366 56 L404 62 L404 70 L60 72z" fill="url(#cb)"/>
+ <path d="M150 40 L176 26 L214 24 L232 40z" fill="#0b0b0d" opacity=".85"/>
+ <circle cx="198" cy="30" r="9" fill="#f3f1ea"/><path d="M190 30h16" stroke="#0b0b0d" stroke-width="4"/>
+ <path d="M168 34 Q198 14 236 36" fill="none" stroke="#2a2a30" stroke-width="5" stroke-linecap="round"/>
+ <path d="M250 50h70" stroke="#f3f1ea" stroke-width="3"/><text x="258" y="66" font-family="Archivo,sans-serif" font-weight="900" font-size="17" fill="#f3f1ea" font-style="italic">NB 01</text>
+ <path d="M366 70 L414 74 L414 80 L350 80z" fill="#0b0b0d"/><rect x="380" y="74" width="36" height="4" fill="#ff3a1d"/>
+ <rect x="50" y="72" width="330" height="6" rx="2" fill="#0b0b0d"/>
+ <g class="wh" style="transform-origin:96px 76px"><circle cx="96" cy="76" r="26" fill="#111"/><circle cx="96" cy="76" r="26" fill="none" stroke="#ff3a1d" stroke-width="3" stroke-dasharray="18 10"/><circle cx="96" cy="76" r="11" fill="#55555c"/><path d="M96 65v22M85 76h22" stroke="#111" stroke-width="3"/></g>
+ <g class="wh" style="transform-origin:330px 78px"><circle cx="330" cy="78" r="23" fill="#111"/><circle cx="330" cy="78" r="23" fill="none" stroke="#ff3a1d" stroke-width="3" stroke-dasharray="16 9"/><circle cx="330" cy="78" r="10" fill="#55555c"/><path d="M330 68v20M320 78h20" stroke="#111" stroke-width="3"/></g>
+</svg></div>
+      <div class="rows"><span>EXPERIENCE<b>5 YRS</b></span><span>TEAMS<b>10</b></span><span>SPORTS<b>5</b></span></div>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="radio">
   <div class="wrap">
     <div class="kick" style="color:#0b0b0d">TEAM RADIO</div>
@@ -513,7 +590,7 @@ html{overflow-x:clip}header.hero,section,.band{overflow-x:clip}.more,.livery{con
     <div class="ctas">
       <a class="btn" href="mailto:naveenbalaji786@gmail.com">Email me</a>
       <button class="btn ghost" type="button" id="copy">Copy email</button>
-      <a class="btn ghost" href="assets/Naveen_Balaji_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+      <a class="btn ghost" href="assets/Naveen_Balaji_Resume.pdf" download="Naveen_Balaji_Resume.pdf" data-dl>Resume (PDF) ↓</a>
       <a class="btn ghost" href="https://in.linkedin.com/in/naveenbalaji8" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn ghost" href="https://www.instagram.com/naveen_monk/" target="_blank" rel="noopener">Instagram</a>
       <a class="btn ghost" href="https://x.com/monknaveen" target="_blank" rel="noopener">X</a>
@@ -522,6 +599,20 @@ html{overflow-x:clip}header.hero,section,.band{overflow-x:clip}.more,.livery{con
 </section>
 <div class="flag"></div>
 <footer><span>© 2026 Naveen Balaji · Chennai, India</span><span>Independent portfolio. F1-inspired design, not affiliated with Formula 1.</span></footer>
+
+<div id="race" role="status" aria-live="polite"><div class="lines"></div><div class="strip"></div><div class="smoke"></div><svg class="car" viewBox="0 0 420 110" aria-hidden="true">
+ <defs><linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a3d"/><stop offset=".55" stop-color="#ff3a1d"/><stop offset="1" stop-color="#b81a05"/></linearGradient></defs>
+ <path d="M28 28h44l4 34H34z" fill="#0b0b0d"/><rect x="22" y="22" width="56" height="9" rx="2" fill="#ff3a1d"/><rect x="22" y="22" width="56" height="3" fill="#f3f1ea"/>
+ <path d="M60 58 L96 44 L150 40 L176 26 L214 24 L232 40 L300 44 L366 56 L404 62 L404 70 L60 72z" fill="url(#cb)"/>
+ <path d="M150 40 L176 26 L214 24 L232 40z" fill="#0b0b0d" opacity=".85"/>
+ <circle cx="198" cy="30" r="9" fill="#f3f1ea"/><path d="M190 30h16" stroke="#0b0b0d" stroke-width="4"/>
+ <path d="M168 34 Q198 14 236 36" fill="none" stroke="#2a2a30" stroke-width="5" stroke-linecap="round"/>
+ <path d="M250 50h70" stroke="#f3f1ea" stroke-width="3"/><text x="258" y="66" font-family="Archivo,sans-serif" font-weight="900" font-size="17" fill="#f3f1ea" font-style="italic">NB 01</text>
+ <path d="M366 70 L414 74 L414 80 L350 80z" fill="#0b0b0d"/><rect x="380" y="74" width="36" height="4" fill="#ff3a1d"/>
+ <rect x="50" y="72" width="330" height="6" rx="2" fill="#0b0b0d"/>
+ <g class="wh" style="transform-origin:96px 76px"><circle cx="96" cy="76" r="26" fill="#111"/><circle cx="96" cy="76" r="26" fill="none" stroke="#ff3a1d" stroke-width="3" stroke-dasharray="18 10"/><circle cx="96" cy="76" r="11" fill="#55555c"/><path d="M96 65v22M85 76h22" stroke="#111" stroke-width="3"/></g>
+ <g class="wh" style="transform-origin:330px 78px"><circle cx="330" cy="78" r="23" fill="#111"/><circle cx="330" cy="78" r="23" fill="none" stroke="#ff3a1d" stroke-width="3" stroke-dasharray="16 9"/><circle cx="330" cy="78" r="10" fill="#55555c"/><path d="M330 68v20M320 78h20" stroke="#111" stroke-width="3"/></g>
+</svg><div class="hud"><span class="msg">PIT EXIT · DOWNLOADING RESUME</span><div class="bar"><b></b></div></div><div class="done"><div class="flag2"></div><h3 class="wide">Chequered flag.</h3><p>RESUME DOWNLOADED · CHECK YOUR DOWNLOADS</p></div></div>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="Work viewer"><button class="x" type="button" aria-label="Close">✕</button><button class="pv" type="button" aria-label="Previous">←</button><figure style="margin:0" id="lbf"><img alt=""><p></p></figure><button class="nx" type="button" aria-label="Next">→</button></div>
 
@@ -622,9 +713,9 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
 document.querySelectorAll('.rv,.stat,.school .mod').forEach(el=>io.observe(el));
 
 /* lap counter + progress */
-const secs=['top','telemetry','season','school','garage','teams','dsc','telugu','podium','pitwall','radio'];
+const secs=['top','telemetry','season','school','garage','teams','dsc','telugu','podium','pitwall','pitstop','radio'];
 const lap=document.getElementById('lap'),prog=document.getElementById('prog');
-const onScroll=()=>{const h=document.documentElement;prog.style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight)})`;let k=0;secs.forEach((id,i)=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<innerHeight*.5)k=i});lap.textContent=`LAP ${String(k+1).padStart(2,'0')}/11`};
+const onScroll=()=>{const h=document.documentElement;prog.style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight)})`;let k=0;secs.forEach((id,i)=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<innerHeight*.5)k=i});lap.textContent=`LAP ${String(k+1).padStart(2,'0')}/${String(secs.length).padStart(2,'0')}`};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 /* cursor */
@@ -696,6 +787,22 @@ if(window.gsap&&window.ScrollTrigger&&!RM){
  addEventListener('load',()=>ScrollTrigger.refresh());
 }
 }
+
+/* resume download with F1 run */
+(()=>{const R=document.getElementById('race');if(!R)return;const ln=R.querySelector('.lines');
+for(let i=0;i<26;i++){const e=document.createElement('i');e.style.top=(8+Math.random()*84)+'%';e.style.width=(60+Math.random()*220)+'px';e.style.animationDelay=(Math.random()*.5)+'s';ln.appendChild(e)}
+let busy=false;
+const save=href=>{const a=document.createElement('a');a.href=href;a.download='Naveen_Balaji_Resume.pdf';document.body.appendChild(a);a.click();a.remove()};
+document.querySelectorAll('[data-dl]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const href=b.getAttribute('href');
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){save(href);return}
+ if(busy)return;busy=true;R.className='on';void R.offsetWidth;
+ try{beep(520,.12);setTimeout(()=>beep(980,.35),160);setTimeout(()=>driveBy(),260)}catch(_){}
+ requestAnimationFrame(()=>R.classList.add('go'));
+ setTimeout(()=>save(href),1100);
+ setTimeout(()=>R.classList.add('fin'),1650);
+ const close=()=>{R.className='';busy=false;R.removeEventListener('click',close)};
+ setTimeout(()=>R.addEventListener('click',close),1700);setTimeout(close,3600);
+}));})();
 </script>
 </body>
 </html>
