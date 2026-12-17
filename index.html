@@ -121,7 +121,7 @@ nav.top ul a:hover{color:var(--hot)}
 .stint{flex:0 0 min(78vw,460px);min-height:min(66svh,560px);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:30px;display:flex;flex-direction:column;position:relative;overflow:hidden}
 .stint::before{content:"";position:absolute;left:0;top:0;right:0;height:10px;background:repeating-linear-gradient(90deg,var(--hot) 0 22px,var(--ink) 22px 44px);opacity:.9}
 .stint .lapn{font:700 12px "JetBrains Mono",monospace;color:var(--hot);margin-top:8px}
-.stint h3{font-size:clamp(24px,2.6vw,38px);margin:14px 0 4px;overflow-wrap:break-word;hyphens:auto}@media(max-width:560px){.stint{padding:22px}.stint h3{font-size:clamp(22px,7vw,30px)}}
+.stint h3{font-size:clamp(24px,2.6vw,34px);margin:14px 0 4px}@media(max-width:560px){.stint{padding:22px}.stint h3{font-size:clamp(17px,5.6vw,30px)}}
 .stint .role{font-weight:700;margin:0}
 .stint .when{font:13px "JetBrains Mono",monospace;color:var(--mute);margin:6px 0 18px}
 .stint ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:#d4d2cb;font-size:15px}
@@ -367,6 +367,8 @@ html.nogsap .s-pin{height:auto;padding:40px 0 70px}html.nogsap .s-track{overflow
 html{overflow-x:clip}header.hero,section,.band{overflow-x:clip}.more,.livery{contain:paint}
 .more .big3 i{font-size:1.45em}.school .deg h3{font-size:clamp(64px,10vw,170px)}.step .big{font-size:clamp(22px,2.6vw,40px);overflow-wrap:anywhere}
 @media(max-width:560px){h2{font-size:clamp(30px,9.6vw,40px)}#dsc h2{font-size:8.6vw}.ts a{grid-template-columns:30px minmax(0,1fr) 72px;gap:12px}.ts .th{width:72px}.ts .nm{font-size:18px}.more .go{font-size:10px;overflow-wrap:anywhere;gap:6px}.more .go b{flex:none;width:32px;height:32px}}
+/* nav stays on one row */
+nav.top ul a,#lap,#snd{white-space:nowrap}@media(min-width:860px) and (max-width:1400px){nav.top{gap:10px}nav.top ul{flex-wrap:nowrap;gap:0}nav.top ul a{padding:10px 6px;font-size:12px}}@media(min-width:860px) and (max-width:1180px){.lap{display:none}}@media(min-width:860px) and (max-width:1020px){nav.top{padding-inline:14px}nav.top ul a{padding:10px 4px;font-size:11px}.logo{font-size:16px}}@media(max-width:860px){nav.top ul{display:none}}@media(max-width:380px){nav.top{gap:8px}#snd{padding-inline:10px}}
 </style>
 </head>
 <body>
