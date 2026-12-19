@@ -2,5 +2,9 @@
   "framework": null,
   "installCommand": "echo no-install",
   "buildCommand": "echo static",
-  "outputDirectory": "."
+  "outputDirectory": ".",
+  "redirects": [
+    { "source": "/", "destination": "https://www.naveenbalaji.com/", "permanent": true },
+    { "source": "/:path*", "destination": "https://www.naveenbalaji.com/:path*", "permanent": true }
+  ]
 }
